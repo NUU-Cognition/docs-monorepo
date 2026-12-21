@@ -3,6 +3,7 @@
   "pages": [
     "index",
     "docs",
+    "chat",
     "surf",
     "operations",
     "orgs",
