@@ -17,13 +17,13 @@ You can move a section to another home. Its tasks and their subtasks go with it.
 
 ## Sections with a fixed job
 
-Each project, each deliverable, and each active deployment has one section with its own name. The service makes it. You cannot rename, move, or delete it.
+Each project, each deliverable, and each deployment has one section with its own name. The service makes it. You cannot rename, move, or delete it.
 
 | Section | Where | What it does |
 | --- | --- | --- |
 | Backlog | One in each project, and one for the workspace | Holds work that is not committed yet. Tasks sort by priority, then by order. |
 | Main section | One in each deliverable | Holds the tasks that you put in the deliverable without a section. It is done with the deliverable. |
-| Inbox | One in each active deployment | Collects the tasks that come up while the deployment runs. |
+| Inbox | One in each deployment | Collects the tasks that come up while the deployment runs. |
 
 Every other section is yours. You name it, order it, and close it.
 
@@ -34,13 +34,15 @@ Every other section is yours. You name it, order it, and close it.
 - **Ready to start**: nothing holds it, and no task is doing.
 - **Done**: a person closed it.
 
-Ops shows the first three from the tasks and the links. Only a person makes a section done.
+Ops works out the first three from the tasks and the links. Only a person makes a section done.
+
+The header of a section shows **Waiting** and **Done**. To see the other two, open **Work** in the project and point at the mark of the section on the card of its deliverable.
 
 ## Close a section
 
 A section is not done because its tasks are done. You close it: select **Close section** in its header. You can close a section with open tasks. The tasks keep their state.
 
-A closed section releases the sections that wait on it. Select **Reopen section** to open it again.
+A closed section releases the sections that wait on it. The main section of a deliverable has no close. It releases them when all its tasks are done. Select **Reopen section** to open it again.
 
 You can archive a done section. It leaves the view of its home. It still counts as done for the sections that depend on it.
 
