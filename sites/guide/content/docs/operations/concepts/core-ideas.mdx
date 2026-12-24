@@ -2,72 +2,72 @@
 title: "Core Ideas"
 ---
 
-NUU Operations is a delivery graph. You need a small set of nouns to use it. Each noun below is one thing. Do not treat two of them as the same thing.
+You need a small set of nouns to use NUU Operations. Each noun below is one thing. Do not treat two of them as the same thing.
 
-## The nouns
+## The nouns of the work
 
 **Workspace.** A workspace is the place you work. It is either personal, or it is an organisation you belong to. See [About Workspaces](/operations/concepts/about-workspaces).
 
-**Project.** A project is the top container in a workspace. It holds deliverables, sections, and deployments. It has one backlog section.
+**Project.** A project is the top container in a workspace. It holds deliverables and sections. It has one backlog section.
 
 **Deliverable.** A deliverable is a scoped chunk of work inside a project. It holds sections. A person marks a deliverable done. See [About Deliverables](/operations/concepts/about-deliverables).
 
-**Section.** A section is a group of tasks with one purpose. It is one node in the delivery graph. A section has one home: a deliverable, a project, a deployment, or the workspace. A section can depend on other sections. See [About Sections](/operations/concepts/about-sections).
+**Section.** A section is a group of tasks with one purpose. It has one home: a deliverable, a project, a deployment, or the workspace. A section can depend on other sections. A person closes a section when it is done. See [About Sections](/operations/concepts/about-sections).
 
-**Task.** A task is one unit of work. It lives in a section. It has a state of to do, doing, or done. A task can have subtasks. See [About Tasks and Backlogs](/operations/concepts/about-tasks-and-backlogs).
+**Task.** A task is one unit of work. It has a state of to do, doing, or done. A task can have subtasks. See [About Tasks and Backlogs](/operations/concepts/about-tasks-and-backlogs).
 
-**Subtask.** A subtask is a task under another task. Subtasks form a tree. A subtask lives where its root task lives.
+**Backlog.** A backlog is a section that holds work that is not committed yet. Each project has one. The workspace has one too.
 
-**Backlog.** A backlog is a section that holds work that is not committed yet. Each project has one backlog section. The workspace has one master backlog section.
+**Deployment.** A deployment is something that you keep running, for example a site or a service. It has an inbox for the work that comes up while it runs. This page is not on for every workspace yet. See [About Deployments](/operations/concepts/about-deployments).
 
-**Deployment.** A deployment is something that you keep running, for example a site or a service. An active deployment has an inbox section for the work that comes up while it runs. See [About Deployments](/operations/concepts/about-deployments).
+**Address.** An address names one record exactly. See [About Addresses](/operations/concepts/about-addresses).
 
-**Address.** Every project, deliverable, section, task, and deployment has an address. An address names one record exactly. See [About Addresses](/operations/concepts/about-addresses).
+## The nouns of time
 
-**Calendar.** The calendar is a time view of the active workspace. It shows open deadlines. It also holds day labels, which are banners across one or more days.
+**Do date.** The day on which you plan to do a task. It is a field of the task. See [Run Your Day](/operations/workflows/run-your-day).
 
-**Map.** The map is a picture of the organisation delivery graph. It shows deliverables as blocks. It shows sections and the links between them.
+**Deadline.** A deadline owns a due date. It can stand alone, or it can link to one or more records. A record does not own its due date: the earliest linked deadline is that date. See [Set Deadlines](/operations/guides/set-deadlines).
 
-**Plan.** A plan is a shared, left-to-right graph of steps. Many plans can exist at once. A plan answers what is workable now across projects.
+**Reminder.** A note to yourself with a time. Only you see it. See [Set Reminders](/operations/guides/set-reminders).
 
-**Strike.** A strike is a personal target. Strikes are yours. They are not shared with a team. See [Run Your Day with Strikes](/operations/workflows/run-your-day-with-strikes).
+A do date and a deadline answer two questions. "When do I work on it?" is the do date. "When must it be ready?" is the deadline.
 
-**Deadline.** A deadline owns a date. It can stand alone, or it can attach to one or more records. A record does not own its due date. The earliest attached deadline is that date.
+## The nouns of waiting
 
-**Activity.** Activity is the feed of what changed in the active workspace. It names people and the records they touched.
+**Dependency.** A link between two tasks: one task must be done first. See [Link Tasks](/operations/guides/link-tasks).
+
+**Blocker.** The reason why work waits on something outside the task list, with a day to check on it again. See [Track Blockers](/operations/guides/track-blockers).
+
+**Review.** A request that one person checks a task. See [Ask for a Review](/operations/guides/ask-for-a-review).
+
+## The nouns of agents
+
+**Session.** An agent at work, with a chat. A session can work at a task, a section, a deliverable, or a project. See [Start an Agent Session](/operations/guides/start-an-agent-session).
+
+**Wisp.** An agent with a name, a purpose, and a memory. It has one session, and it keeps its memory when it rests and wakes.
 
 ## How the nouns relate
 
-A workspace contains projects. A project contains deliverables, sections, and deployments. A deliverable contains sections. A section contains tasks. A task can contain subtasks.
+A workspace contains projects. A project contains deliverables and sections. A deliverable contains sections. A section contains tasks. A task can contain subtasks.
 
 Tasks live in sections. The backlog is a section too. When a task sits in the backlog, it is not committed yet. When it sits in a section of a deliverable, it is committed work.
 
-A deployment has an inbox section. A deliverable can come from the inbox of a deployment, and it can ship to a deployment. That loop is how a running thing gets its next piece of work.
+Deadlines link to projects, deliverables, sections, and tasks. Blockers link to the same records. Your own pages show them for every workspace that you belong to.
 
-Deadlines attach to projects, deliverables, sections, tasks, and plan steps. The calendar plots those dates. The personal deadline view shows dates from every organisation you belong to.
+**Activity** is the log of what changed in the workspace. It names people and the records they touched. It is in your account menu.
 
-Plans and the map both read the same delivery records. They do not replace the section graph. They are other views of work.
+## Done is a decision
 
-Strikes sit beside this graph. You can use a strike to run your own day. You do not need a strike to deliver a project.
+- You mark a task done.
+- You close a section. The tasks do not close it for you.
+- You mark a deliverable done. The sections do not do it for you.
 
-Notifications and the changelog sit beside the graph too. Notifications tell you about assignments, moves, comments, and due dates. The changelog tells you what is new in the product.
-
-## Done and not done
-
-The service derives the status of a section. You set the status of a deliverable.
-
-- A section is done when it has root tasks and every root task is done.
-- A section is blocked when a section it depends on is not done.
-- A deliverable is done when a person marks it done. A person can also reopen it.
-
-This keeps "we did the work" distinct from "we delivered it". The sections can all be done while the deliverable is still open. You decide when it is delivered.
+This keeps "we did the work" distinct from "we delivered it".
 
 ## Getting around
 
-Ops keeps a live list of the places of the active workspace: its projects, deliverables, sections, and deployments. Three tools read that list, so they open with no wait:
-
-- **Go to** (Cmd+K) takes you to any place.
-- **Quick create** (`C` or `N`) makes a task and suggests the place for it.
+- **Go to** (Cmd+K) opens any place, task, or session.
+- **New** (Cmd+J) makes a task and other records.
 - **Move** (`M`) moves tasks or a section to another place.
 
 See [Create a Task in the Right Place](/operations/guides/create-a-task-in-the-right-place) and [Move Tasks](/operations/guides/move-tasks).
@@ -78,5 +78,4 @@ See [Create a Task in the Right Place](/operations/guides/create-a-task-in-the-r
 - [About Deliverables](/operations/concepts/about-deliverables)
 - [About Sections](/operations/concepts/about-sections)
 - [About Tasks and Backlogs](/operations/concepts/about-tasks-and-backlogs)
-- [About Deployments](/operations/concepts/about-deployments)
 - [Introduction](/operations)
