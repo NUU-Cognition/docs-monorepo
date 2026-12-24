@@ -2,7 +2,7 @@
 title: "Core Ideas"
 ---
 
-NUU Organisations is a registry of groups. Every other idea in this product hangs on a small set of nouns. Learn these nouns first. Then the screens make sense.
+NUU Orgs is a registry of groups. Every other idea in this product hangs on a small set of nouns. Learn these nouns first. Then the screens make sense.
 
 ## Organisation
 
@@ -14,11 +14,17 @@ A team organisation is for shared work. You create it. You invite members. You c
 
 See [Personal and Team Organisations](/orgs/concepts/personal-and-team-organisations).
 
+## Ghost org
+
+A ghost org is an organisation that a person or an agent named, and that nobody claimed yet. For example, a citation can name the publisher of a book. A ghost org has a public page and no members. The person who runs the real organisation can claim it. After the claim it is a normal team organisation.
+
+See [Claim a Ghost Org](/orgs/guides/claim-a-ghost-org).
+
 ## Stable identity and slug
 
 The stable identity is the permanent public identifier of an organisation. It never changes. Public pages use it. Other NUU products store it when they need to point at the organisation.
 
-The slug is a short display name. You choose it when you create a team organisation. Use lowercase letters, numbers, and hyphens. The slug must be unique.
+The slug is the short name of the organisation in links and in the NUU apps. The app calls it the address. You choose it when you create a team organisation, and you cannot change it later. The slug must be unique.
 
 See [Identity and Slug](/orgs/concepts/identity-and-slug).
 
@@ -26,49 +32,51 @@ See [Identity and Slug](/orgs/concepts/identity-and-slug).
 
 A membership is the link between a person and an organisation. You have a membership in your personal organisation. You have a membership in every team organisation that you join.
 
-The membership holds your role and, on a team organisation, an optional label. It also holds the name, email, and picture that the organisation shows for you.
+The membership holds your role and, on a team organisation, an optional label. The organisation shows your name, email, and picture to its other members.
 
 ## Role
 
 A role is the permission that a membership carries. There are three roles.
 
-- Owner. The person who creates the organisation starts as owner. An owner can do every member action.
-- Admin. An admin can invite people, change roles of non-owners, set labels, and edit the public page.
-- Member. A member belongs to the organisation. A member can see the members list.
+- **Owner.** The person who creates the organisation starts as owner. An owner can do everything that an admin can do. Only an owner can make another person an owner, change the role of an owner, or remove an owner.
+- **Admin.** An admin can invite people, change the role of admins and members, remove them, set labels, and edit the public page.
+- **Member.** A member belongs to the organisation and sees its members. A member cannot change anything on the members list.
 
-You cannot invite someone as owner. Ownership starts at creation.
+An organisation can have more than one owner. It always keeps at least one. You cannot invite a person as owner. Invite the person first, and then make them an owner.
 
 See [Invite Members and Set Roles](/orgs/guides/invite-members-and-set-roles).
 
 ## Label
 
-A label is a short free-form tag on a membership. It is not a role. It does not change permissions. An admin uses a label to say what a person does, such as a job title. Personal organisations do not use labels.
+A label is a short free text on a membership. It is not a role. It does not change permissions. An admin uses a label to say what a person does, such as a job title. Personal organisations do not use labels.
 
 ## Invitation
 
-An invitation asks a person to join a team organisation. You send it by email. You choose the role of admin or member. The person must sign in with that same email. Then they can accept the invitation.
+An invitation asks a person to join a team organisation. You make it for an email address. You choose the role of admin or member. NUU Orgs does not send an email, so you tell the person yourself. The person signs in with that same email address and accepts the invitation.
 
-An invitation can be pending, accepted, expired, or revoked. An admin can revoke a pending invitation. You cannot invite someone into a personal organisation.
+An invitation can be pending, accepted, expired, or revoked. It expires after 7 days. An owner or an admin can revoke a pending invitation. You cannot invite a person into a personal organisation.
 
 ## Public page
 
-A public page is the organisation as the world sees it. It shows the name, tagline, description, location, website, dates, links, and picture. Only a team organisation can have a public page. The page is off until an admin turns it on.
+A public page is the organisation as the world sees it. It shows the name, tagline, description, location, website, dates, links, and picture. A personal organisation has no public page. The page of a team organisation is off until an owner or an admin turns it on.
 
 See [Public Pages](/orgs/concepts/public-pages).
 
 ## Public roster
 
-The public roster is the member list on the public page. A second switch controls it. If the roster is off, the page still shows how many members there are. It does not show who they are.
+The public roster is the members list on the public page. A second switch controls it. If the roster is off, the page still shows how many members there are. It does not show who they are.
 
 ## How the nouns relate
 
-You sign in with your NUU account. The service gives you a personal organisation. You may create team organisations.
+You sign in with your NUU account. The service gives you a personal organisation. You can create team organisations.
 
-A team organisation has a stable identity and a slug. People join it through memberships. Each membership has a role. An admin may add a label.
+A team organisation has a stable identity and a slug. People join it through memberships. Each membership has a role. An owner or an admin can add a label.
 
 New people arrive through invitations. When a person accepts, the invitation becomes a membership.
 
-If an admin turns on the public page, the organisation appears on the browse screen. The public roster is a separate choice.
+If an owner or an admin turns on the public page, the organisation appears on the browse screen. The public roster is a separate choice.
+
+A ghost org joins this picture through a claim. When the claim is approved and the claimer chooses a slug, the claimer becomes the owner.
 
 ## Further Reading
 

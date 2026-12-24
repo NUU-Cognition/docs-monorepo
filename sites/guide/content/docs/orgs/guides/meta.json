@@ -3,6 +3,7 @@
   "pages": [
     "create-an-organisation",
     "invite-members-and-set-roles",
-    "browse-organisations"
+    "browse-organisations",
+    "claim-a-ghost-org"
   ]
 }
