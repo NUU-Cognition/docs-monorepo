@@ -7,42 +7,86 @@ This guide shows you how to keep a Description as a Markdown file. You edit the 
 ## Prerequisites
 
 - You have a NUU account.
-- You have the command line tool for Citations.
+- You have the command line tool for Citations, `citations`. The tool is not in the public npm registry today. Ask the NUU team for it.
 - You know the Markdown form. Read [About the Markdown Form](/citations/concepts/about-the-markdown-form).
 
 ## Sign in on the command line
 
-Sign in with your NUU account. The tool uses that account for every push and pull. You can only write Descriptions that you own.
+Sign in with your NUU account:
 
-Confirm that the tool knows who you are before you push.
+```bash
+citations login
+citations whoami
+```
 
-## Write or obtain a file
+The tool uses that account for every push. You can only write Descriptions that you own. Confirm with `citations whoami` that the tool knows who you are before you push.
 
-You can write a new Markdown file. The file needs a permanent identity, a title, and the two required body sections. Those sections are the short summary and the longer summary.
+## Get a file
 
-You can also start in the app. Create the Description there. Then pull it to disk. The pull writes a Markdown file for that identity.
+You can start in two ways.
 
-If you pull, you get a file that already matches the registry. If you write the file first, you mint the identity in the file. A later push creates the registry row.
+**From the registry.** Pull a Description by its permanent identity. The page of your Description shows it in the row **UUID**.
+
+```bash
+citations pull 3f0c9a52-6d1e-4b7a-9c55-0e8d2b7f4a11 --out attention.md
+```
+
+A pulled file has every field of the record. This is the safest start for an edit.
+
+**From a DOI, an arXiv number, or a web page.** The tool finds the facts and writes a new file with a new identity:
+
+```bash
+citations lookup 1706.03762 --out attention.md
+```
+
+Read the file and complete it. Both summaries must have text.
 
 ## Push the file
 
-Push one file or a folder of files. The tool reads each Markdown file. It skips a file that does not parse. It reports a warning when a file uses a deprecated key.
+Look first at what a push would do. This writes nothing:
 
-A successful push creates the Description or updates it. The tool then writes a small record of the push back into the file. That record notes when the push happened.
+```bash
+citations push attention.md --dry-run
+```
 
-A push does not erase a field that the file does not include. You can edit some fields in the app and other fields in the file. The missing keys keep their stored values.
+Then push one file, or a folder of files:
 
-If you include an empty share list or an empty private-field list, the push clears that list. Omit the list if you want the stored list to stay.
+```bash
+citations push attention.md
+```
 
-You can ask the tool to report what it would push without writing to the registry.
+The tool reads each Markdown file. It creates the Description or updates it. It skips a file that it cannot read, and says why. After a push, it writes a small record of the push into the file.
 
-## Pull a Description
+## Know what a push changes
 
-Pull a Description by its permanent identity. The tool writes a Markdown file. You then edit that file and push again.
+The file does not always win. This table shows what a push does with a field that is not in your file:
 
-## List records from the command line
+| Field | A push without it |
+|---|---|
+| Date, format, version, DOI, location, disambiguator, notes, pasted body | Keeps the value of the registry |
+| Private fields | Keeps the list of the registry. An empty list clears it |
+| Tags, authors, organisations, platforms | Clears the list |
+| Visibility | Makes the Description private |
 
-You can list Descriptions from the command line. You can list records you own, public records, or records shared with you. The list shows the title, how the work is reached, whether the record is public, and the identity.
+So do not push a short file over a full record. Pull the Description first, edit that file, and push it.
+
+To remove a date, a DOI, or a note, use the edit form in the app. A push cannot remove them.
+
+## List and cite from the command line
+
+List your records or the public records. The list shows the title, how the work is reached, whether the record is public, and the identity.
+
+```bash
+citations list
+citations list --scope public
+```
+
+Print a citation, or export your records:
+
+```bash
+citations cite 3f0c9a52-6d1e-4b7a-9c55-0e8d2b7f4a11 --style mla
+citations export --all --out library.bib
+```
 
 ## What you get
 

@@ -8,32 +8,68 @@ A Description can live in the registry and as a Markdown file. The file is the s
 
 The file has a front matter block and a body.
 
-The front matter holds identity and provenance. It holds the permanent identity, the title, the disambiguator, authors, organisations, platforms, date, format, version marker, identifier, how the work is stored and reached, visibility, shares, and private fields. Lists use bullet items.
+The front matter holds identity and provenance. It holds the permanent identity, the title, the disambiguator, authors, organisations, platforms, date, format, version marker, identifier, how the work is stored and reached, visibility, and private fields. Lists use bullet items.
 
-The body holds the prose. Headings split the body into sections. The required sections are Meta Summary and Summary. Notes and Instance Body are optional. The file must not use other top-level body headings.
+The body holds the prose. Headings split the body into sections. The required sections are Meta Summary and Summary. Notes and Instance Body are optional. The first heading of the body must be one of these four.
+
+A small file looks like this:
+
+```markdown
+---
+id: 3f0c9a52-6d1e-4b7a-9c55-0e8d2b7f4a11
+title: Attention Is All You Need
+authors:
+  - Ashish Vaswani
+  - "[Noam Shazeer](https://example.com/noam)"
+date-published: 2017-06-12
+format: Paper
+instance-type: Externally Linked
+instance: https://arxiv.org/abs/1706.03762
+created-date: 2026-12-24
+visibility: private
+private-fields:
+  - notes
+---
+
+# Meta Summary
+
+The paper that introduces the Transformer.
+
+# Summary
+
+A longer summary of the paper.
+
+# Notes
+
+Read section 3 again.
+```
+
+## What every file needs
+
+The front matter must have `id`, `title`, `instance-type`, and `created-date`. The body must have both summaries. The tool skips a file that misses one of them and tells you why.
+
+The web form requires only the title. So a record from the web form can miss a summary. If you keep the Description as a file, write both summaries.
 
 ## Names and links
 
-An author, organisation, or platform can be a plain name. It can also be a Markdown link. The link stores a name and a location. The registry keeps both.
+An author, organisation, or platform can be a plain name. It can also be a Markdown link. The link stores a name and a location. The registry keeps both. A person, an organisation, or a platform of NUU also has its address after the name.
 
-Unknown front matter keys are kept as extra data. They round-trip with the file. Deprecated keys are warned and then dropped.
+Front matter keys that the tool does not know are kept as extra data. They round-trip with the file.
 
-## Required body
+## Visibility and private fields in the file
 
-When you write the file form, you must include the short summary section and the longer summary section. The registry web form requires a title. It does not require those summaries. If you keep the Description as a file, write both summaries so the file can be pushed.
+The key `visibility` is `private` or `public`. A file without this key pushes as private, so keep the key in the file of a public Description.
 
-## Shares and private fields in the file
+The key `private-fields` lists the fields that other people do not see. This is the only way to hide a field such as `authors`, `date-published`, or `instance`. If the file has no such key, a push keeps the list of the registry. If the file has an empty list, a push clears it.
 
-The file can list emails to share with. The file can list field names to keep private. If the file omits those lists, a push keeps the shares and private fields that the registry already has. If the file includes an empty list, a push clears the stored list.
-
-This rule also applies to other omitted fields. A push does not erase a field that the file does not include. The web form and the file can edit the same record without wiping each other.
+An old file can have the key `shared-with`. The tool refuses that file. Remove the key and its list. Read [About Visibility](/citations/concepts/about-visibility).
 
 ## After a push
 
-A successful push writes a small record of the push back into the file. That record notes when the push happened and where the Description lives in the registry. A later push replaces that record. It does not append a second copy.
+A successful push writes a small record of the push back into the file. That record says when the push happened and where the Description lives in the registry. A later push replaces that record. It does not add a second copy.
 
 ## Same record, two surfaces
 
-The web form and the file are two ways to edit one Description. The permanent identity is the join. You can create the record in the app and pull it to disk. You can write the file first and push it. Other NUU services can also read and write descriptions on your behalf.
+The web form and the file are two ways to edit one Description. The permanent identity is the join. You can pull a Description to disk. You can write the file first and push it.
 
 Read [Keep a Description as a File](/citations/workflows/keep-a-description-as-a-file) to use the command line tool. Read [Core Ideas](/citations/concepts/core-ideas) for what a Description is.
