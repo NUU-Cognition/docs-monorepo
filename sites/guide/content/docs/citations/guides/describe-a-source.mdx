@@ -8,13 +8,13 @@ This guide shows you how to record a source as a Description. At the end you hav
 
 - You have a NUU account, and you are signed in.
 - You know which source you want to describe.
-- To put a new record in this registry, you have the command line tool for Citations. The tool is not public today. Read [Keep a Description as a File](/citations/workflows/keep-a-description-as-a-file).
+- To record a paper, a book, or a web page in this registry, you have the command line tool for Citations. The tool is not public today. Read [Keep a Description as a File](/citations/workflows/keep-a-description-as-a-file).
 
 ## Start with the source
 
 A new source starts in NUU Docs. The web app of NUU Citations has no form for a new record. **New** in the header, and **Add a source in NUU Docs** on the dashboard, open NUU Docs.
 
-In NUU Docs, select **Add document**. Upload a file, or add a link: an arXiv page, a DOI, a PDF, a video, or a web page. NUU Docs keeps the source, so that you can read it there.
+In NUU Docs, select **Add document**. Upload a file, or add a link: an arXiv page, a DOI, a PDF, a YouTube video, or a web page. NUU Docs keeps the source, so that you can read it there.
 
 NUU Docs and this registry are separate stores today. A document that you add in NUU Docs does not make a Description here. Put the record in the registry with the next step.
 
@@ -38,9 +38,11 @@ citations import library.bib --dry-run
 citations import library.bib
 ```
 
-The import skips a record when you already have one with the same DOI or the same title.
+The import skips a record when you already have one with the same DOI or the same title, also when you retired that one.
 
 A new Description is private. It is now on your dashboard, under **Mine**.
+
+Some NUU apps have a button **Cite**. It makes a Description of a NUU thing, such as an event.
 
 ## Complete the record in the app
 
@@ -91,7 +93,7 @@ Select **Save changes**. You can edit the Description again at any time. Only yo
 
 ## Correct a record from its DOI
 
-If the facts of a record are wrong, open the Description, open **More**, and select **Repair**. The app looks up the work and shows each field that differs. Choose the fields to replace, and apply the changes.
+If the facts of a record are wrong, open the Description, open **More**, and select **Repair**. The app looks up the work and shows each field that differs. If the record has no DOI and no instance URL, enter a DOI and select **Look up**. Choose the fields to replace, and apply the changes.
 
 ## Next steps
 

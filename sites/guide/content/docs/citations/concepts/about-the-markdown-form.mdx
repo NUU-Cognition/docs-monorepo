@@ -8,7 +8,7 @@ A Description can live in the registry and as a Markdown file. The file is the s
 
 The file has a front matter block and a body.
 
-The front matter holds identity and provenance. It holds the permanent identity, the title, the disambiguator, authors, organisations, platforms, date, format, version marker, identifier, how the work is stored and reached, visibility, and private fields. Lists use bullet items.
+The front matter holds identity and provenance. It holds the permanent identity, the title, the disambiguator, authors, organisations, platforms, date, format, version marker, identifier, how the work is stored and reached, visibility, private fields, and your tags. Lists use bullet items.
 
 The body holds the prose. Headings split the body into sections. The required sections are Meta Summary and Summary. Notes and Instance Body are optional. The first heading of the body must be one of these four.
 
@@ -50,9 +50,13 @@ The front matter must have `id`, `title`, `instance-type`, and `created-date`. T
 
 The web form requires only the title. So a record from the web form can miss a summary. If you keep the Description as a file, write both summaries.
 
+Put a value that is only a number in quotes, for example `date-published: "2017"`. Without the quotes, the registry refuses the file.
+
 ## Names and links
 
 An author, organisation, or platform can be a plain name. It can also be a Markdown link. The link stores a name and a location. The registry keeps both. A person, an organisation, or a platform of NUU also has its address after the name.
+
+The key `tags` holds your tags. Write each one with its prefix, for example `"#citation/transformer"`. The registry drops a tag that has no prefix.
 
 Front matter keys that the tool does not know are kept as extra data. They round-trip with the file.
 
@@ -60,7 +64,7 @@ Front matter keys that the tool does not know are kept as extra data. They round
 
 The key `visibility` is `private` or `public`. A file without this key pushes as private, so keep the key in the file of a public Description.
 
-The key `private-fields` lists the fields that other people do not see. This is the only way to hide a field such as `authors`, `date-published`, or `instance`. If the file has no such key, a push keeps the list of the registry. If the file has an empty list, a push clears it.
+The key `private-fields` lists the fields that other people do not see. This is the only way to hide a field such as `authors`, `date-published`, or `instance`. If the file has no such key, a push keeps the list of the registry. If the file has `private-fields: []`, a push clears it.
 
 An old file can have the key `shared-with`. The tool refuses that file. Remove the key and its list. Read [About Visibility](/citations/concepts/about-visibility).
 

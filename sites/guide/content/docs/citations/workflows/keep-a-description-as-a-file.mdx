@@ -31,7 +31,9 @@ You can start in two ways.
 citations pull 3f0c9a52-6d1e-4b7a-9c55-0e8d2b7f4a11 --out attention.md
 ```
 
-A pulled file has every field of the record. This is the safest start for an edit.
+A pulled file has every field of the record. This is the best start for an edit.
+
+If a title or a name has double quotes, the pulled file shows a backslash before each of them. Put that value in single quotes and remove the backslashes before you push.
 
 **From a DOI, an arXiv number, or a web page.** The tool finds the facts and writes a new file with a new identity:
 
@@ -57,6 +59,8 @@ citations push attention.md
 
 The tool reads each Markdown file. It creates the Description or updates it. It skips a file that it cannot read, and says why. After a push, it writes a small record of the push into the file.
 
+If the registry refuses a file, for example because you already have a record with the same title, the push stops there. The files before it are saved. Correct the file and push the folder again. A dry run checks only the form of the files. It does not ask the registry.
+
 ## Know what a push changes
 
 The file does not always win. This table shows what a push does with a field that is not in your file:
@@ -67,10 +71,13 @@ The file does not always win. This table shows what a push does with a field tha
 | Private fields | Keeps the list of the registry. An empty list clears it |
 | Tags, authors, organisations, platforms | Clears the list |
 | Visibility | Makes the Description private |
+| Other keys, such as volume, issue, and pages (`csl-volume`, `csl-issue`, `csl-page`) | Clears them if the file has any other extra key. The record of a push counts as one |
 
 So do not push a short file over a full record. Pull the Description first, edit that file, and push it.
 
-To remove a date, a DOI, or a note, use the edit form in the app. A push cannot remove them.
+To remove a date, a DOI, or a note, use the edit form in the app. A push does not remove them when you delete the key or the section.
+
+The app sorts by the key `updated-date`. Change it in the file before you push. If you do not, the record keeps its old date.
 
 ## List and cite from the command line
 
