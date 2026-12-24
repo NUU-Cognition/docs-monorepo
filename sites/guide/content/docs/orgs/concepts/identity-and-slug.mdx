@@ -8,7 +8,7 @@ An organisation has a display name, a slug, and a stable identity. The display n
 
 The stable identity is the permanent public identifier of an organisation. The service creates it when the organisation is created. You do not choose it. You cannot change it.
 
-Public pages use the stable identity. Other NUU products store it when they need to point at the organisation. If the display name later changes, those pointers still work.
+Public pages use the stable identity. Other NUU products point at the organisation by its stable identity or by its slug. A change of the display name changes neither, so those pointers still work.
 
 This is why a public page survives a rename. The world still finds the organisation at the same link.
 
@@ -21,8 +21,8 @@ A slug follows these rules:
 - It has 2 to 64 characters.
 - It uses lowercase letters, digits, and single hyphens.
 - It does not start or end with a hyphen.
-- It is unique. No other organisation has it, and it is not the handle of a person.
-- NUU keeps some words for itself. You cannot use them.
+- It is unique. No other organisation has it, and it is not the handle of a person, now or in the last 90 days.
+- NUU keeps some words for itself. You cannot use them. A slug also cannot start with `u-`.
 - A slug that an organisation used before cannot be used again.
 
 A personal organisation does not ask you for a slug. Your first handle sets it, one time. See [Personal and Team Organisations](/orgs/concepts/personal-and-team-organisations).
@@ -43,7 +43,7 @@ The slug and the stable identity stay the same through those edits. If you renam
 
 ## What other products do
 
-When another NUU product needs to remember an organisation, it stores the stable identity. It shows the current name and slug to people.
+Another NUU product remembers an organisation by its stable identity or by its slug. It shows the current name to people.
 
 You do not need to manage this yourself. You only need to know that a rename does not break a link to your organisation.
 
