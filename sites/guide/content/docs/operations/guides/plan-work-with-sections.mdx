@@ -2,7 +2,7 @@
 title: "Plan Work with Sections"
 ---
 
-This guide shows you how to break work into sections, how to order them, and how to link them. At the end the graph shows what is ready and what is blocked, and you know when to mark the deliverable done.
+This guide shows you how to break work into sections, how to order them, and how to link them. At the end you see what is ready and what waits, and you know when to mark the deliverable done.
 
 ## Prerequisites
 
@@ -14,61 +14,61 @@ This guide shows you how to break work into sections, how to order them, and how
 Decide where the sections go.
 
 - Put them in a deliverable when the work has a scoped outcome. This is the normal case.
-- Put them in the project when the work has no deliverable yet. You can name and order the work now, and move the sections into a deliverable later.
+- Put them in the project when the work has no deliverable yet. You can move the sections into a deliverable later.
 
 ## Add sections
 
-Open the deliverable or the project. Add a section for each chunk of work. Give each section a clear title.
+Open the deliverable or the project. Choose **New section** and type a name. Add one section for each chunk of work. You can also press Cmd+J on any page and choose **Section**.
 
-You can choose a position when you add a section. If you do not choose, the new section goes last.
+Add tasks to a section as you name the work. A task can have subtasks. Use them when one task has steps that you want to track.
 
-Add tasks to a section as you name the work. A section with no tasks cannot be done. Status needs tasks.
-
-A task can have subtasks. Use subtasks when one task has steps that you want to track. The section list shows the root task with a count of its subtasks.
-
-If you want search and the place suggestions to find a section, fill in its Context field. Write what the section is about. The page does not show it.
+Drag a section to change the order.
 
 ## Set dependencies
 
-Link a section to the sections it needs. A link means "this section waits on that section".
+A link means "this section waits on that section". In a deliverable, open **Manage upstream dependencies** in the header of the section, and pick the sections that must be done first. A section of the project does not have this control.
 
-Inside one deliverable, a section can only depend on a section above it. The service rejects a cycle.
+Inside one deliverable, a section can only depend on a section above it. You can also link to a section in another deliverable. The service refuses a circle.
 
-You can also link to a section in another deliverable. Use that when this chunk waits on a different outcome.
+If only one task waits on another task, do not link the sections. Link the tasks. See [Link Tasks](/operations/guides/link-tasks).
 
-## Read the graph
+## Read the state
 
-Look at the deliverable and at the map.
+- **Ready to start**: nothing holds the section, and no task is doing.
+- **In progress**: a task in it is doing.
+- **Waiting**: a section that it depends on is not done. You can start its tasks, but you cannot finish them yet.
+- **Done**: a person closed it.
 
-- A section is ready when its dependencies are done and no task in it is doing.
-- A section is in progress when a task in it is doing, and it is not blocked.
-- A section is blocked when a dependency is not done.
-- A section is done when every root task in it is done.
+The header of a section shows **Waiting** and **Done**. For the first five sections of a deliverable, you can see the other two: open **Work** in the project and point at the mark of the section on the card of the deliverable.
 
-The map shows the same graph for the organisation. You can hide completed work. You can hide blocks that have no cross links. You can mark a few sections as highlights so the map shows the path to them.
+## Close a section
 
-If a section is done and you no longer need to see it, you can archive it. It leaves the view of its home. It still counts as done for anything that depends on it.
+When the work of a section is done, choose **Close section** in its header. The section does not close by itself when its tasks are done.
+
+The sections that wait on it are now free. If you find more work, choose **Reopen section**.
+
+If you no longer need to see a done section, archive it. To find it again, open the **More** menu of the deliverable and choose **Archived sections…**. The project page has no such list, so do not archive a project section that you want to find again in the app.
 
 ## Change the plan
 
 Work changes. The sections can change with it.
 
-- Reorder sections when the order of the work changes.
+- Drag a section to a new place when the order of the work changes.
 - Move a task to another section when it belongs there.
-- Move a section to another home. For example, move a project section into a new deliverable when you scope the work.
+- Move a section to another home, for example a project section into a new deliverable.
 
 See [Move Tasks](/operations/guides/move-tasks).
 
 ## Mark the deliverable done
 
-Do the section work first. When every section is done, check the outcome. Then mark the deliverable done: on the project page, choose the done button of the deliverable (its hint is "Mark as done").
+Close the sections first. Then check the outcome. Then choose **Mark as done** on the page of the deliverable. On the Work page of the project, you can select the circle of the deliverable.
 
-The service does not mark it done for you. All the sections can be done while the deliverable is still open. That is on purpose: you decide when the work is delivered.
+The service does not mark it done for you. That is on purpose: you decide when the work is delivered.
 
-If you find more work after that, reopen the deliverable: choose the done button again (its hint is "Done. Click to reopen"). Add the work to a section, or add a new section.
+If you find more work after that, choose **Reopen** on the page of the deliverable, or select the circle again.
 
 ## Next steps
 
 - Put tasks in the right place in [Create a Task in the Right Place](/operations/guides/create-a-task-in-the-right-place).
 - Move work between sections in [Move Tasks](/operations/guides/move-tasks).
-- Attach dates in [Plan Your Week](/operations/workflows/plan-your-week).
+- Say why a section waits on something outside in [Track Blockers](/operations/guides/track-blockers).
