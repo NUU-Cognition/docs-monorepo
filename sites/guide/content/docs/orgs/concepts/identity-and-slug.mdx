@@ -2,47 +2,50 @@
 title: "Identity and Slug"
 ---
 
-An organisation has two names that matter. One never changes. The other is the short name you choose. Mixing them up causes broken links and confused members. This page keeps them apart.
+An organisation has a display name, a slug, and a stable identity. The display name can change. The slug and the stable identity do not. This page keeps them apart.
 
 ## Stable identity
 
 The stable identity is the permanent public identifier of an organisation. The service creates it when the organisation is created. You do not choose it. You cannot change it.
 
-Public pages use the stable identity. Other NUU products store it when they need to point at the organisation. If the display name later changes, those pointers still work.
+Public pages use the stable identity. Other NUU products point at the organisation by its stable identity or by its slug. A change of the display name changes neither, so those pointers still work.
 
-This is why a public page can survive a rename. The world may still find the organisation at the same identity.
+This is why a public page survives a rename. The world still finds the organisation at the same link.
 
 ## Slug
 
-The slug is a short display name. You choose it when you create a team organisation.
+The slug is the short name of the organisation in links and in the NUU apps. The app calls it the **address**. You choose it when you create a team organisation. You cannot change it later, so choose it with care.
 
-A slug uses lowercase letters, numbers, and hyphens. It cannot start or end with a hyphen. It must be unique. Some common words are reserved and you cannot use them.
+A slug follows these rules:
 
-The slug is how you and other members talk about the organisation in short form. It is not the identifier that other products should store.
+- It has 2 to 64 characters.
+- It uses lowercase letters, digits, and single hyphens.
+- It does not start or end with a hyphen.
+- It is unique. No other organisation has it, and it is not the handle of a person, now or in the last 90 days.
+- NUU keeps some words for itself. You cannot use them. A slug also cannot start with `u-`.
+- A slug that an organisation used before cannot be used again.
 
-A personal organisation does not ask you for a slug. You do not pick one.
+A personal organisation does not ask you for a slug. Your first handle sets it, one time. See [Personal and Team Organisations](/orgs/concepts/personal-and-team-organisations).
+
+A ghost org has no chosen slug. The person who claims it chooses one. See [Claim a Ghost Org](/orgs/guides/claim-a-ghost-org).
 
 ## Why both exist
 
-A name that people like will change. A team renames itself. A slug that looks good today may look wrong later.
+People need a readable short name in a link. That is the slug.
 
-A public page and a foreign record cannot follow every rename. They need one value that stays. That value is the stable identity.
-
-The slug exists so that people can choose a readable short name at creation. The stable identity exists so that the rest of NUU does not depend on that choice.
+A machine needs one value that is the same for ever and says nothing about the name. That is the stable identity.
 
 ## What you can change
 
-On a team organisation, an admin can change the display name. The admin can also change the tagline, description, picture, and other public fields. See [Public Pages](/orgs/concepts/public-pages).
+On a team organisation, an owner or an admin can change the display name. They can also change the tagline, the About text, the picture, and other public fields. See [Public Pages](/orgs/concepts/public-pages).
 
-The stable identity stays the same through those edits.
+The slug and the stable identity stay the same through those edits. If you rename a team, the slug keeps the old word.
 
-Treat the slug as set at creation. Choose it with care. If the name you want is taken, pick another.
+## What other products do
 
-## What other products should do
+Another NUU product remembers an organisation by its stable identity or by its slug. It shows the current name to people.
 
-When another NUU product needs to remember an organisation, it should store the stable identity. It may show the current name and slug to people. It should not treat the slug as a permanent key.
-
-You do not need to manage this yourself when you use NUU Organisations as a person. You only need to know that the public page is tied to the stable identity, not to the name you type.
+You do not need to manage this yourself. You only need to know that a rename does not break a link to your organisation.
 
 ## Further Reading
 
