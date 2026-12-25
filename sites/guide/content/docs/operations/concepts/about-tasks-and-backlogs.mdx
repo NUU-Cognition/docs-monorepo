@@ -6,84 +6,79 @@ A task is one unit of work. There is one task model. Placement decides where tha
 
 A task lives in a section. The section can be:
 
-- the master backlog of the workspace
+- the backlog of the workspace
 - the backlog of a project
 - a section of a project or of a deliverable
 - the inbox of a deployment
 
-The same task is the record in every view. You do not copy it into a calendar or a plan. Other views read it.
+A task can also have no home for a while. The app calls it **Unplaced**.
+
+The same task is the record in every view. You do not copy it. Other views read it.
 
 ## The backlog is a section
 
-A backlog holds work that is not committed yet. It is a section with the role backlog. See [About Sections](/operations/concepts/about-sections).
+A backlog holds work that is not committed yet. It is a section with a fixed job. See [About Sections](/operations/concepts/about-sections).
 
-Each project has one backlog section. The workspace has one master backlog section. The master backlog holds tasks that are not tied to a project.
+Each project has one backlog section. It has the name of the project. The workspace has one backlog for tasks that belong to no project.
 
 In a backlog, tasks sort by priority, then by order. Priority is optional. The ladder is urgent, high, medium, no priority, then low.
-
-Backlogs had folders before. Each folder is now a section:
-
-- The folder Main is now the backlog section.
-- The folder Queue is now a section with the role queue.
-- Each custom folder is now a plain section.
-
-The tasks kept their places. They are in the new sections.
 
 ## Placement
 
 Capture first. Put new work in a backlog when you do not know its place yet.
 
-Commit later. Move the task into a section of a deliverable when the work becomes part of a delivery. That move commits the task.
+Commit later. Move the task into a section of a deliverable when the work becomes part of a delivery. That move clears the priority, because the order of the section now says what comes first. Other moves keep the priority.
 
-A move from a backlog into another section clears the priority. Other moves keep it.
-
-You can move a task to any section, to a project, to a deliverable, or to a deployment. A move to a project puts the task in its backlog section. A move to a deployment puts the task in its inbox. See [Move Tasks](/operations/guides/move-tasks).
-
-When you make a task with a project and no section, the task goes to the backlog section of that project.
+You can move a task to any section, to a project, or to a deliverable. A move to a project puts the task in its backlog. A move to a deliverable puts it in the section that has the name of the deliverable. See [Move Tasks](/operations/guides/move-tasks).
 
 ## Subtasks
 
-A task can have subtasks. A subtask is a full task: it has a title, a state, an owner, and a description. Subtasks form a tree under their root task. The tree can be at most six levels deep.
+A task can have subtasks. A subtask is a full task: it has a title, a state, an owner, and a description. There is one level: a subtask cannot have subtasks.
 
-A subtask lives where its root task lives. It has the same project, deliverable, and section.
-
-A list of a section shows root tasks only. Each root task shows a count of its subtasks, for example `2/5`: two done of five. Open the task to see its tree.
+A subtask lives where its parent lives. A list shows the parent, with a count such as `2/5`: two done of five. Open the task to see its subtasks.
 
 When you move a task, its subtasks move with it. When you delete a task that has subtasks, Ops asks you to confirm first. The delete removes the subtasks too.
 
 ## Task state
 
-A task is to do, doing, or done. A person can own a task.
+A task is to do, doing, or done. Select its circle to change it:
 
-The description of a task is Markdown. The task page shows the formatted text. Use the task editor to change it.
+- On a task to do, the circle starts the task.
+- On a task in doing, the circle opens a small menu. There you can finish the task, and do the last steps with it: set the done date, close a session, or create a follow-up. Select the circle again to finish.
+- On a done task, the circle opens the task again.
 
-Comments live on the task, under Updates. Mentions and comments can notify the people who take part. Activity records those changes.
+Hold Shift and select the circle to finish a task at once.
 
-The task page shows the work first: the fields, the description, the subtasks, and the updates. The rare parts and the developer parts, such as commits and attachments, are under More.
+A task cannot be done while its section waits on another section.
 
-When you assign a task, the assignee can get a notification. When a task of yours moves, you can get a notification. You can turn those categories off in settings.
+## What a task holds
 
-## The task map
+Open a task to see everything about it:
 
-Each task has a task map. It shows the home, lineage, and subtask tree of the task. It also shows related records. See [Read a Task Map](/operations/guides/read-a-task-map).
+- the home, the owner, the priority, and the rarity
+- the people who are **looped in**: they hear each comment on the task
+- the deadlines, the do date, the blockers, and the reminders
+- the review
+- the description, in Markdown
+- the subtasks, the linked tasks, and the related records
+- the agent sessions
+- the **Updates**: the comments and the history
 
-## What other views do with tasks
+**Rarity** is a label from Common to Prismatic. It says how special a task is. It changes no order.
 
-The map shows tasks inside section rows.
+When you assign a task to a person, that person can get a notification. You choose the notifications in Settings.
 
-A plan step can link to a task. The step then follows the task state.
+## Find a task
 
-A deadline can attach to a task. The date lives on the deadline.
+Open **Tasks** to see the tasks of the workspace. Search by title. Filter by status, by place, or by do date: late, today, this week, or none.
 
-Search finds tasks in the active workspace. You can include completed tasks when you need them.
-
-Strikes are not tasks. A strike is a personal target. Keep shared delivery work on tasks. Use strikes for your own day. See [Run Your Day with Strikes](/operations/workflows/run-your-day-with-strikes).
+Or press Cmd+K and type a part of the title.
 
 ## Why one model
 
 If backlog items and delivery items were two kinds of record, you would copy work as it became real. Copies drift.
 
-One model means a capture in the master backlog can become project work, then deliverable work, without a new record. The graph changes. The task stays.
+One model means a capture in a backlog can become deliverable work without a new record. The place changes. The task stays.
 
 ## Further reading
 
@@ -91,4 +86,4 @@ One model means a capture in the master backlog can become project work, then de
 - [About Sections](/operations/concepts/about-sections)
 - [Move Tasks](/operations/guides/move-tasks)
 - [Create a Task in the Right Place](/operations/guides/create-a-task-in-the-right-place)
-- [Read a Task Map](/operations/guides/read-a-task-map)
+- [Link Tasks](/operations/guides/link-tasks)
