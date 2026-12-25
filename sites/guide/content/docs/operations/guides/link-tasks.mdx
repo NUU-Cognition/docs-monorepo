@@ -1,0 +1,57 @@
+---
+title: "Link Tasks"
+---
+
+This guide shows you how to say that one task must be done before another. At the end each task shows what it waits for, and you know which tasks are ready.
+
+## Prerequisites
+
+- You have two tasks in the same workspace.
+
+## Know the links
+
+| Link | Meaning |
+| --- | --- |
+| **Depends on** | The other task must be done first |
+| **Unlocks** | The other task waits for this one. It is the same link from the other side |
+| **Sister tasks** | The tasks belong together, so do them together. Ops does not copy a change from one to the other |
+
+A task that depends on an open task is waiting. A link is advice. It does not stop you from finishing a task early.
+
+Use a link when a task waits for another task. If the work waits for a person or a company outside the task list, use a blocker. See [Track Blockers](/operations/guides/track-blockers).
+
+## Make a link
+
+1. Open the task.
+2. In **Linked tasks**, choose **Link**, and then **Depends on**, **Unlocks**, or **Sister tasks**.
+3. Find the other task by its title, and choose it.
+
+If the task has no link yet, it has no **Linked tasks** part. Press Cmd+K in the open task and choose "This task depends on…", "This task unlocks…", or "Sister tasks…".
+
+The service refuses a circle: a task cannot wait for itself through other tasks.
+
+## Read the links in a list
+
+A task row shows two small numbers when they are not zero:
+
+- the hourglass counts the open tasks that this task depends on
+- the arrow counts the open tasks that wait for this task
+
+Select a number to see the tasks. The numbers go away when the work is done.
+
+## See the bigger picture
+
+In **Linked tasks**, choose **Taskmancy**. This view shows the task in the middle, with the tasks that it depends on and the tasks that it unlocks. Choose **If done** to see which tasks become ready when you finish this one.
+
+## Fold one task into another
+
+Sometimes two tasks are the same work. Open the task that you keep, press Cmd+K, and choose "Consume task…". Pick the other task. It closes, and its open links go to the task that you keep. The link **Consumed** keeps the history.
+
+## Remove a link
+
+Point at the row in **Linked tasks** and choose the remove icon. The history links, such as a task that continues another one, stay.
+
+## Next steps
+
+- Order whole chunks of work in [Plan Work with Sections](/operations/guides/plan-work-with-sections).
+- Say why work waits for something outside in [Track Blockers](/operations/guides/track-blockers).

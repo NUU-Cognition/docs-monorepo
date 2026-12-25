@@ -5,9 +5,14 @@
     "plan-work-with-sections",
     "create-a-task-in-the-right-place",
     "move-tasks",
+    "link-tasks",
+    "set-deadlines",
+    "track-blockers",
+    "ask-for-a-review",
+    "set-reminders",
+    "start-an-agent-session",
+    "work-with-agents",
     "run-a-deployment",
-    "read-a-task-map",
-    "use-nuu-command",
-    "work-with-agents"
+    "use-nuu-command"
   ]
 }

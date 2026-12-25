@@ -2,7 +2,7 @@
 title: "About Addresses"
 ---
 
-Every project, deliverable, section, task, and deployment in NUU Operations has an address. An address is one line of text that names one record.
+Every project, deliverable, section, and task in NUU Operations has an address. An address is one line of text that names one record. Other records, such as a blocker or a deployment, have one too.
 
 ## The form
 
@@ -13,7 +13,7 @@ An address has this form:
 ```
 
 - `<org>` is the slug of the organisation. In your personal workspace, it is your handle.
-- `<kind>` is the kind of record: `project`, `deliverable`, `section`, `task`, or `deployment`.
+- `<kind>` is the kind of record, for example `project`, `deliverable`, `section`, or `task`.
 - `<key>` is a name or an id. A project has a name. Most other records use their id.
 - `#ops` says that the record lives in NUU Operations.
 
@@ -26,13 +26,19 @@ Some examples:
 @v1/acme/task/j97f1pqz3m2ke6tn#ops
 ```
 
-A deliverable with a name has its project in the address. A deliverable with no name uses its id.
+A deliverable with a name has its project in the address. In its id form it has no project.
 
 ## Copy an address
 
-Open the record. When its menu has **Copy address**, choose it: the address is now on your clipboard. Not every record has this menu item yet. An agent gives you the address of each record that it shows or makes, and `ops` prints it on each line.
+- **A task.** Open the task and select **Copy address**. In a list of a project or a deliverable, open the menu of the row and choose **Copy address**.
+- **Many tasks.** Select the tasks, and press Cmd+C. You get one address on each line.
+- **A project or a deliverable.** Open the page, and copy the address from the **More** menu.
 
 Paste it where you want to point at the record: a note, a message, or a request to an agent.
+
+## Open an address
+
+Press Cmd+K and paste the address. Go to opens the record. If the address is old, Go to says so and still finds the record.
 
 ## Who uses addresses
 
@@ -44,4 +50,3 @@ Agents use addresses too. When you give an agent an address, it finds the record
 
 - [Core Ideas](/operations/concepts/core-ideas)
 - [About Sections](/operations/concepts/about-sections)
-- [About Deployments](/operations/concepts/about-deployments)

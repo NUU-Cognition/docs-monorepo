@@ -4,7 +4,9 @@ title: "Work with Agents"
 
 An agent can do your work in NUU Operations. It reads and changes the same records that you see, with the same rules. Every change of an agent is your change: the activity log names you, with a small "via agent" label.
 
-There are two ways in. An agent in a terminal uses the `ops` command line tool. An agent in NUU Chat or in an Orb uses the Ops tools of the NUU connector.
+This page tells what agents can do and what they must ask you. To start an agent at a task, see [Start an Agent Session](/operations/guides/start-an-agent-session).
+
+There are two ways in. An agent in a terminal, and an agent session, use the `ops` command line tool. An agent in NUU Chat or in an Orb uses the Ops tools of the NUU connector.
 
 ## The ops command line tool
 
@@ -19,14 +21,15 @@ ops route "Fix the login bug on Safari"       # where a new task belongs, with a
 ops task create "Fix the login bug on Safari" --route
 ops task create "Write the tests" --parent <task>
 ops task move <task> --to section:"Website › Spring launch › Backend"
-ops task map <task>                           # the home, the subtasks, the groups, and the lineage
-ops deployment inbox Production --open        # what came up while a deployment runs
+ops task links <task>                         # what the task waits for, and what it unlocks
+ops task result <task> "<what the work gave>"
+ops section close "Website › Spring launch › Backend"
 ops deliverable done "Website › Spring launch"
 ```
 
 Each command prints the address of each record that it shows or makes. An agent names a record by its address in the next command. A record can also be named by its id, its web link, its title, or its path (`Website › Spring launch › Backend`). When a title matches two records, the command stops and lists both. The agent then picks one by its address. It does not guess.
 
-`ops <command> --help` shows the options of each command. `--json` gives one JSON document for a program to read. The README of the tool (`apps/cli-ops/README.md`) has the full reference.
+`ops <command> --help` shows the options of each command. `--json` gives one JSON document for a program to read.
 
 ## Agents in NUU Chat and Orbs
 
@@ -36,10 +39,10 @@ An agent in NUU Chat or in an Orb uses the Ops tools of the NUU connector. The m
 - `route_text`: the best places for a sentence, with a score and a reason.
 - `create_task`: a task in a place, or in the best place for its text. The agent tells you where the task went. When the place is a guess, the agent says so and offers a move.
 - `move_task`: a task, with its subtasks, to another place.
-- `search`, `get_place`, and `get_task_map`: find a task or a place, read what is in a place, and read the map of a task.
+- `search`, `get_place`, and `get_task_map`: find a task or a place, read what is in a place, and read the home, the subtasks, and the history of a task.
 - `create_section`: a section in a project, a deliverable, a deployment, or the organisation.
 
-These tools use the same route decision as quick create in Ops and as NUU Command.
+These tools use the same route decision as NUU Command.
 
 ## What an agent must ask you first
 
@@ -47,9 +50,9 @@ An agent asks you before it does these things:
 
 - It deletes a project, a deliverable, a section, a deployment, or a plan. These deletes remove what is inside them.
 - It deletes a task that has subtasks.
-- It marks a deliverable done. That is your decision.
+- It closes a section, or marks a deliverable done. That is your decision.
 - It undoes a change. It reads the history first, and it undoes only the change that it expects.
 
 ## Agents in a Flint
 
-A Flint has the Operations shard. The shard teaches an agent the model of Ops, the `ops` tool, and short recipes: create a task in the right place, move tasks, triage the inbox of a deployment, plan a deliverable with sections, and read a task map. Load it with `flint shard start ops`.
+A Flint has the Operations shard. The shard teaches an agent the model of Ops, the `ops` tool, and short recipes: create a task in the right place, move tasks, link tasks, and plan a deliverable with sections. Load it with `flint shard start ops`.
